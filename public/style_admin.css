@@ -1,0 +1,220 @@
+/* ОБЩИЙ ФОН (как на сайте) */
+body { 
+  margin: 0; 
+  background-color: #f0f0f0; 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+} 
+
+.website-container { 
+  width: 100%; 
+  min-height: 100vh; 
+  margin: 0 auto; 
+  background: linear-gradient(to bottom, #4a6fa5, #1a2b3c); 
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+/* ГЛАВНЫЙ БЛОК АДМИНКИ */
+.admin-card { 
+  background: #16202D; 
+  width: 50%; /* Уменьшили с 90% до 50% */
+  min-width: 600px; /* Чтобы на средних экранах таблица не сплющилась */
+  max-width: 1200px;
+  margin: 0 auto; 
+  border-radius: 20px; 
+  padding: 40px 50px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ШАПКА */
+.admin-header {
+  display: flex;
+  justify-content: center; /* Выровняли заголовок ровно по центру */
+  align-items: center;
+}
+
+/* ЗАГОЛОВОК И ЛИНИЯ */
+.admin-title { 
+  display: flex;
+  margin: 0; 
+  font-size: 40px; 
+  font-weight: 700; 
+  color: #ffffff; 
+  justify-content: center;
+} 
+.admin-line { 
+  width: 100%; 
+  height: 2px; 
+  background: #ffffff; 
+  margin: 15px auto 40px; 
+}
+.btn-delete {
+  cursor: pointer;
+  border: none;
+  font: inherit;
+}
+/* КНОПКИ (в твоем стиле submit-btn) */
+.btn-main { 
+  background: #2D4B72; 
+  border-radius: 10px; 
+  border: none; 
+  font-size: 18px; 
+  font-weight: 700; 
+  color: #ffffff; 
+  cursor: pointer; 
+  padding: 15px 30px;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+.btn-main:hover { 
+  box-shadow: 0 0 25px #2D4B72; 
+}
+
+/* Контейнер для кнопки над таблицей */
+.admin-top-actions {
+  display: flex;
+  justify-content: center; 
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* ТАБЛИЦА В БЛОКЕ */
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 30px;
+  color: white;
+}
+th, td { 
+  padding: 15px; 
+  text-align: left; 
+  border-bottom: 1px solid #2D4B72; 
+  font-size: 18px;
+}
+th { 
+  font-weight: 700; 
+  font-size: 20px;
+}
+.btn-edit, .btn-delete {
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 5px;
+}
+.btn-edit { background: #4a6fa5; }
+.btn-delete { background: #dc3545; }
+
+/* ПОЛЯ ФОРМЫ (как в твоем логине) */
+.form-group { 
+  margin-top: 25px; 
+} 
+.label { 
+  font-size: 20px; 
+  font-weight: 700; 
+  color: #ffffff; 
+  display: block;
+  margin-bottom: 10px;
+} 
+.input { 
+  width: 100%; 
+  height: 52px; 
+  border-radius: 10px; 
+  border: none; 
+  outline: none; 
+  padding: 0 15px; 
+  font-size: 18px;
+  background: #ffffff;
+  transition: 0.3s;
+} 
+textarea.input {
+  height: 120px;
+  padding: 15px;
+  resize: vertical;
+}
+.input:hover, .input:focus { 
+  box-shadow: 0 0 25px #2D4B72; 
+}
+
+/* Навигация */
+.back-link {
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 18px;
+  margin-top: 40px;
+  display: inline-block;
+}
+.back-link:hover {
+  text-shadow: 0 0 15px #ffffff;
+}
+
+/* Контейнер для нижних кнопок под таблицей */
+.admin-footer-actions {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-top: 30px;
+}
+
+/* Немного корректируем ссылку "На сайт", чтобы она не прыгала вниз */
+.admin-footer-actions .back-link {
+  margin-top: 0; 
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px; /* Расстояние между кнопками */
+  flex-wrap: wrap; /* Разрешаем перенос на новую строку, если узко */
+}
+/* Обязательно добавляем display: inline-block к самим кнопкам */
+.btn-edit, .btn-delete {
+  display: inline-block; 
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  /* margin-right можно удалить, так как теперь отступы контролирует gap в .action-buttons */
+}
+
+
+.feedback-email {
+  font-size: 14px;
+  color: #a0b4cc;
+}
+
+.feedback-message {
+  max-width: 350px;
+  word-wrap: break-word;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.checkbox-group .label {
+  margin: 0;
+}
+
+.admin-checkbox {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.admin-file-input {
+  color: #ffffff;
+  font-size: 18px;
+}
+.logo-container { 
+  width: 63px; 
+  margin-top: 2px; 
+  height: 22px; 
+  } 
