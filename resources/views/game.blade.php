@@ -1,6 +1,5 @@
 @extends('layouts.app')
 
-<!-- Динамический заголовок вкладки браузера -->
 @section('title', $game->title)
 
 @section('styles')
@@ -8,31 +7,26 @@
 @endsection
 
 @section('content')
-<div class="page"> 
-    <!-- Главный контейнер --> 
-    <div class="game-card"> 
-        <!-- Верхнее большое фото (Фон) --> 
+<div class="page">
+    <div class="game-card">
         <img class="cover" src="{{ asset('img/' . ($game->banner_image ?: $game->cover_image)) }}" alt="{{ $game->title }}">
-        <div class="poster"> 
-            <img src="{{ asset('img/' . $game->cover_image) }}" alt="{{ $game->title }}"> 
+        <div class="poster">
+            <img src="{{ asset('img/' . $game->cover_image) }}" alt="{{ $game->title }}">
         </div>
 
-        <!-- Контент --> 
-        <div class="content"> 
-            <!-- Левая колонка --> 
-            <div class="left"> 
-                <!-- Звёзды: динамический рейтинг (целое число) --> 
+        <div class="content">
+            <div class="left">
                 @php
-                $avgRating = $game->reviews->count() > 0 ? (int) round($game->reviews->avg('rating')) : 5;
+                    $avgRating = $game->reviews->count() > 0 ? (int) round($game->reviews->avg('rating')) : 5;
                 @endphp
-                <div class="stars"> 
-                @for($i = 1; $i <= 5; $i++)
-                    <img src="{{ asset($i <= $avgRating ? 'img/starYellow.png' : 'img/starWhite.png') }}" 
-                    class="{{ $i <= $avgRating ? '' : 'star-inactive' }}" 
-                        alt="star">
+                <div class="stars">
+                    @for($i = 1; $i <= 5; $i++)
+                        <img src="{{ asset($i <= $avgRating ? 'img/starYellow.png' : 'img/starWhite.png') }}"
+                             class="{{ $i <= $avgRating ? '' : 'star-inactive' }}"
+                             alt="star">
                     @endfor
-                </div> 
-                
+                </div>
+
                 <div class="title-row">
                     <h1>{{ $game->title }}</h1>
 
@@ -45,83 +39,83 @@
                                {{ $isFavorite ? 'checked' : '' }}>
                         <label for="heartToggle" class="title-icon"></label>
                     </form>
-                </div> 
-                
-                <!-- Жанры --> 
-                <div class="genres"> 
-                    <div class="genre">Шутер</div> 
-                    <div class="genre">Экшен</div> 
-                </div> 
-                
-                <!-- Информация --> 
-                <div class="info"> 
-                    <h1>Описание</h1> 
-                    <p>{{ $game->description ?? 'Описание для этой игры пока не добавлено.' }}</p> 
-                    
-                    <h2>Разработчик:</h2> 
-                    <ul> 
-                        <li><strong>{{ $game->developer ?? 'Неизвестный разработчик' }}</strong></li> 
-                    </ul> 
-                    
-                    <h2>Издатель:</h2> 
-                    <ul> 
-                        <li>{{ $game->publisher ?? 'Неизвестный издатель' }}</li> 
-                    </ul> 
-                    
-                    <h2>Дата выхода:</h2> 
-                    <ul> 
-                        <li>{{ $game->release_date ?? 'Дата не указана' }}</li> 
-                    </ul> 
-                </div> 
-            </div> 
-            
-            <!-- Вертикальная линия --> 
-            <div class="divider"></div> 
-            
-            <!-- Правая колонка --> 
-            <div class="right"> 
-                <h1>Галерея</h1> 
-                <div class="gallery"> 
+                </div>
+
+                @php
+                    $gameGenreIds = collect($game->genres ?? [])->map(fn ($id) => (int) $id);
+                    $gameGenres = \App\Models\Genre::whereIn('UniqueID', $gameGenreIds)->get();
+                @endphp
+                <div class="genres">
+                    @forelse($gameGenres as $genre)
+                        <div class="genre">{{ $genre->name }}</div>
+                    @empty
+                        <div class="genre">Без жанра</div>
+                    @endforelse
+                </div>
+
+                <div class="info">
+                    <h1>Описание</h1>
+                    <p>{{ $game->description ?? 'Описание для этой игры пока не добавлено.' }}</p>
+
+                    <h2>Разработчик:</h2>
+                    <ul>
+                        <li><strong>{{ $game->developer ?? 'Неизвестный разработчик' }}</strong></li>
+                    </ul>
+
+                    <h2>Издатель:</h2>
+                    <ul>
+                        <li>{{ $game->publisher ?? 'Неизвестный издатель' }}</li>
+                    </ul>
+
+                    <h2>Дата выхода:</h2>
+                    <ul>
+                        <li>{{ $game->release_date ?? 'Дата не указана' }}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="right">
+                <h1>Галерея</h1>
+                <div class="gallery">
                     @forelse($game->gallery as $photo)
                         <img src="{{ asset('img/' . $photo->image_url) }}" alt="Скриншот игры">
                     @empty
                         <p style="color: white; padding: 20px;">Скриншоты пока не добавлены.</p>
                     @endforelse
                 </div>
-            </div> 
-        </div> 
+            </div>
+        </div>
 
-        <!-- Твоя форма добавления отзыва --> 
-        <form action="{{ route('review.store', $game->UniqueID) }}" method="POST" class="review-form"> 
+        <form action="{{ route('review.store', $game->UniqueID) }}" method="POST" class="review-form">
             @csrf
-            <!-- Скрытое поле для передачи выбранного рейтинга -->
             <input type="hidden" name="rating" id="review-rating-value" value="5">
 
             <input type="text"
                    class="review-input name-input"
                    placeholder="Имя"
                    value="{{ Auth::check() ? Auth::user()->name : '' }}"
-                   {{ Auth::check() ? 'readonly' : 'required' }}> 
+                   {{ Auth::check() ? 'readonly' : 'required' }}>
 
             <textarea name="comment_text"
                       class="review-input comment-input"
                       placeholder="Комментарий..."
-                      required></textarea> 
+                      required></textarea>
 
-            <div class="review-stars" id="review-star-picker"> 
-                <img src="{{ asset('img/starWhite.png') }}" data-score="1" style="cursor: pointer;" alt="1"> 
-                <img src="{{ asset('img/starWhite.png') }}" data-score="2" style="cursor: pointer;" alt="2"> 
-                <img src="{{ asset('img/starWhite.png') }}" data-score="3" style="cursor: pointer;" alt="3"> 
-                <img src="{{ asset('img/starWhite.png') }}" data-score="4" style="cursor: pointer;" alt="4"> 
-                <img src="{{ asset('img/starWhite.png') }}" data-score="5" style="cursor: pointer;" alt="5"> 
-            </div> 
+            <div class="review-stars" id="review-star-picker">
+                <img src="{{ asset('img/starWhite.png') }}" data-score="1" style="cursor: pointer;" alt="1">
+                <img src="{{ asset('img/starWhite.png') }}" data-score="2" style="cursor: pointer;" alt="2">
+                <img src="{{ asset('img/starWhite.png') }}" data-score="3" style="cursor: pointer;" alt="3">
+                <img src="{{ asset('img/starWhite.png') }}" data-score="4" style="cursor: pointer;" alt="4">
+                <img src="{{ asset('img/starWhite.png') }}" data-score="5" style="cursor: pointer;" alt="5">
+            </div>
 
-            <button type="submit" class="review-submit"> 
-                Отправить 
-            </button> 
-        </form> 
+            <button type="submit" class="review-submit">
+                Отправить
+            </button>
+        </form>
 
-        <!-- Линейный список комментариев под формой -->
         <div class="comments-block">
             <h2 class="comments-title">Комментарии ({{ $game->reviews->count() }})</h2>
 
@@ -131,10 +125,10 @@
                         <div class="comment-header">
                             <span class="comment-user">{{ $review->user->name ?? 'Пользователь' }}</span>
                             <div class="comment-stars">
-                            @for($s = 1; $s <= 5; $s++)
-                            <img src="{{ asset($s <= $review->rating ? 'img/starYellow.png' : 'img/starWhite.png') }}" 
-                            class="{{ $s <= $review->rating ? '' : 'star-inactive' }}" 
-                            alt="rating">
+                                @for($s = 1; $s <= 5; $s++)
+                                    <img src="{{ asset($s <= $review->rating ? 'img/starYellow.png' : 'img/starWhite.png') }}"
+                                         class="{{ $s <= $review->rating ? '' : 'star-inactive' }}"
+                                         alt="rating">
                                 @endfor
                             </div>
                             <span class="comment-date">{{ $review->created_at ? date('d.m.Y H:i', strtotime($review->created_at)) : '' }}</span>
@@ -148,9 +142,10 @@
                 @endforelse
             </div>
         </div>
-    </div> 
-</div> 
+    </div>
+</div>
 @endsection
+
 @section('scripts')
     <script src="{{ asset('js/rating.js') }}"></script>
 @endsection

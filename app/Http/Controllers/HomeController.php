@@ -15,29 +15,31 @@ class HomeController extends Controller
         $query = Game::query()->withAvg('reviews', 'rating');
 
         if ($request->filled('genre') && $request->genre !== 'all') {
-            $query->whereHas('genres', function ($q) use ($request) {
-                $q->where('genres.UniqueID', $request->genre);
+            $genreId = $request->genre;
+            $query->where(function ($q) use ($genreId) {
+                $q->whereJsonContains('genres', (string) $genreId)
+                    ->orWhereJsonContains('genres', (int) $genreId);
             });
         }
 
-        if ($request->filled('sort')) {
-            switch ($request->sort) {
-                case 'new':
-                    $query->orderBy('release_date', 'desc');
-                    break;
-                case 'old':
-                    $query->orderBy('release_date', 'asc');
-                    break;
-                case 'title_asc':
-                    $query->orderBy('title', 'asc');
-                    break;
-                case 'title_desc':
-                    $query->orderBy('title', 'desc');
-                    break;
-            }
-        } else {
-            $query->orderBy('UniqueID', 'desc');
+        switch ($request->sort) {
+            case 'new':
+                $query->orderBy('release_date', 'desc');
+                break;
+            case 'old':
+                $query->orderBy('release_date', 'asc');
+                break;
+            case 'title_asc':
+                $query->orderBy('title', 'asc');
+                break;
+            case 'title_desc':
+                $query->orderBy('title', 'desc');
+                break;
+            default:
+                $query->orderBy('UniqueID', 'desc');
+                break;
         }
+        
 
         $games = $query->get();
         $genres = Genre::all();

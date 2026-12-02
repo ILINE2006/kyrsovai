@@ -4,7 +4,6 @@
     <link rel="stylesheet" href="{{ asset('style_home.css') }}">
 @endsection
 @section('content')
-    <!-- СЛАЙДЕР -->
     <div class="slider-wrapper" id="top">
         <div class="slider">
             <div class="slides">
@@ -18,16 +17,12 @@
             <div class="nav-btn next"><span>&gt;</span></div>
         </div>
     </div>
-
-    <!-- Заголовок "Новое и трендовое" -->
     <div class="section-title" id="section-one">
         <h2>Новое и трендовое</h2>
     </div>
-    
-    <!-- ОСНОВНОЙ КОНТЕНТ (КАРТОЧКИ + САЙДБАР) -->
     <div class="content-wrapper">
         <div class="cards-container">
-            @foreach($games as $game)
+            @foreach($newGames as $game)
                 <div class="game-card">
                     <div class="card-image">
                         <a href="/game/{{ $game->UniqueID }}">
@@ -40,21 +35,25 @@
                             <h3 class="game-title">{{ $game->title }}</h3>
                         </a>
                         <div class="game-meta">
-                            <!-- Жанр можно будет тоже выводить динамически, но пока оставим как есть -->
-                            <span class="game-tag">Шутер</span>
                             @php
-                            $avgRating = !is_null($game->reviews_avg_rating)
-                            ? (int) round($game->reviews_avg_rating)
-                            : 0;
+                                $gameGenreIds = collect($game->genres ?? [])->map(fn ($id) => (string) $id);
+                                $genreNames = $genres->whereIn('UniqueID', $gameGenreIds)->pluck('name')->implode(', ');
                             @endphp
-
+                            <span class="game-tag">
+                                {{ $genreNames ?: 'Без жанра' }}
+                            </span>
+                            @php
+                                $avgRating = !is_null($game->reviews_avg_rating)
+                                    ? (int) round($game->reviews_avg_rating)
+                                    : 0;
+                            @endphp
                             <div class="game-rating">
-                            <div class="stars">
-                            @for($i = 1; $i <= 5; $i++)
-                            <img src="{{ asset($i <= $avgRating ? 'img/starYellow.png' : 'img/starWhite.png') }}"
-                            class="{{ $i <= $avgRating ? '' : 'star-inactive' }}"
-                            alt="star">
-                            @endfor
+                                <div class="stars">
+                                    @for($i = 1; $i <= 5; $i++)
+                                        <img src="{{ asset($i <= $avgRating ? 'img/starYellow.png' : 'img/starWhite.png') }}"
+                                             class="{{ $i <= $avgRating ? '' : 'star-inactive' }}"
+                                             alt="star">
+                                    @endfor
                                 </div>
                             </div>
                         </div>
@@ -62,8 +61,6 @@
                 </div>
             @endforeach
         </div>
-
-        <!-- САЙДБАР С ОБЗОРАМИ -->
         <div class="right-sidebar">
             <div class="game-reviews">
                 <h3 class="reviews-title">Обзоры игр</h3>
@@ -138,10 +135,7 @@
             </div>
         </div>
     </div>
-
-    <!-- ПАНЕЛЬ ФИЛЬТРОВ И СОРТИРОВКИ -->
     <form action="{{ url('/') }}" method="GET" class="filters-bar">
-        <!-- Динамический список жанров -->
         <select name="genre" class="filter-select filter-genre">
             <option value="all">Все жанры</option>
             @foreach($genres as $genre)
@@ -151,8 +145,6 @@
                 </option>
             @endforeach
         </select>
-
-        <!-- Сортировка -->
         <select name="sort" class="filter-select filter-sort">
             <option value="new" {{ request('sort') == 'new' ? 'selected' : '' }}>Сначала новые</option>
             <option value="old" {{ request('sort') == 'old' ? 'selected' : '' }}>Сначала старые</option>
@@ -164,11 +156,9 @@
             Применить
         </button>
     </form>
-
-    <!-- СЕКЦИЯ КАРТОЧЕК (Динамический вывод из базы с учетом фильтров) -->
     <div class="ghost-section">
         <div class="ghost-cards-container">
-            @foreach($games as $game)
+        @foreach($games as $game)
             <div class="ghost-card">
                 <a href="{{ url('/game/' . $game->UniqueID) }}" style="text-decoration: none; color: inherit;">
                     <div class="ghost-image-container">
@@ -184,8 +174,6 @@
             @endforeach
         </div>
     </div>
-
-    <!-- НОВОСТИ -->
     <div class="news-section" id="section-two">
         <h2 class="news-title">Новости</h2>
     </div>
@@ -198,13 +186,13 @@
         </div>
         <div class="news-block right">
             <div class="news-text">
-            Тим Суини поддержал ставку Ubisoft на ИИ, допустив четырёхкратный рост производительности разработчиков            </div>
+            Тим Суини поддержал ставку Ubisoft на ИИ, допустив четырёхкратный рост производительности разработчиков     </div>
             <img src="{{ asset('img/cynni_news.jpg') }}" class="news-img" alt="Новость 2">
         </div>
         <div class="news-block left">
             <img src="{{ asset('img/xyang_news.jpg') }}" class="news-img" alt="Новость 3">
             <div class="news-text">
-            Дженсен Хуанг возвращается к руководству NVIDIA - инвесторы отреагировали резким ростом акций            </div>
+            Дженсен Хуанг возвращается к руководству NVIDIA - инвесторы отреагировали резким ростом акций     </div>
         </div>
     </div>
 @endsection

@@ -12,7 +12,6 @@ body {
 /* ОСНОВНОЙ КОНТЕЙНЕР */ 
 .website-container { 
     width: 100%; 
-    max-width: 1440px; 
     margin: 0 auto; 
     background: linear-gradient(to bottom, #4a6fa5, #1a2b3c); 
 } 
@@ -20,7 +19,6 @@ body {
 /* HEADER */ 
 .header { 
     width: 100%; 
-    max-width: 1440px; 
     height: 94px; 
     margin: 0 auto; 
     background: #1a2b3c; 
@@ -126,7 +124,7 @@ body {
     position: absolute; 
     height: 588px; 
     background: #16202D; 
-    width: 28.06%;      /* 404 / 1440 */ 
+
     left: 36.04%;       /* 519 / 1440 */ 
     top: 10.62%;        /* 153 / 1440 */ 
     border-top-left-radius: 20px; 

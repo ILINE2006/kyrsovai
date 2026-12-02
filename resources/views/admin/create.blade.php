@@ -44,6 +44,25 @@
                 <textarea name="description" class="input"></textarea>
             </div>
 
+            <div class="form-group">
+                <span class="label">Жанры игры (Обязательно, минимум 1):</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;">
+                    @forelse($genres as $genre)
+                        <label style="display: flex; align-items: center; gap: 8px; color: white; cursor: pointer; background: rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 6px;">
+                            <input type="checkbox" name="genres[]" value="{{ $genre->UniqueID }}" class="admin-checkbox">
+                            <span>{{ $genre->name }}</span>
+                        </label>
+                    @empty
+                        <span style="color: #aaa;">В базе пока нет жанров. Добавьте их в таблицу genres.</span>
+                    @endforelse
+                </div>
+                @error('genres')
+                    <div style="color: #ff6b6b; font-size: 16px; margin-top: 10px; font-weight: bold;">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
+
             <div class="form-group" style="display: flex; align-items: center; gap: 15px;">
                 <input type="checkbox" name="is_carousel" value="1" style="width: 25px; height: 25px;">
                 <span class="label" style="margin: 0;">Показывать в главной карусели</span>

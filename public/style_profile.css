@@ -14,7 +14,6 @@ body {
 /* ОСНОВНОЙ КОНТЕЙНЕР */
 .website-container {
   width: 100%;
-  max-width: 1440px;
   min-height: 100vh;
   margin: 0 auto;
   background: linear-gradient(to bottom, #4a6fa5, #1a2b3c);
@@ -25,7 +24,6 @@ body {
 /* HEADER */
 .header {
   width: 100%;
-  max-width: 1440px;
   height: 94px;
   margin: 0 auto;
   background: #1a2b3c;

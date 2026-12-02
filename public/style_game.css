@@ -8,11 +8,26 @@ body {
     background-color: #f0f0f0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
+.footer-social-icons a {
+    display: flex;
+}
+
+.footer-social-text a,
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.footer-social-text a:hover,
+.footer-links a:hover {
+    opacity: 0.75;
+}
 
 /* ОСНОВНОЙ КОНТЕЙНЕР */
 .website-container {
     width: 100%;
-    max-width: 1440px;
+
     margin: 0 auto;
     background: linear-gradient(to bottom, #4a6fa5, #1a2b3c);
 }
@@ -20,7 +35,7 @@ body {
 /* HEADER */
 .header {
     width: 100%;
-    max-width: 1440px;
+
     height: 94px;
     margin: 0 auto;
     background: #1a2b3c;

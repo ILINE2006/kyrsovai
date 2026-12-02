@@ -11,7 +11,9 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 
 // Профиль
-Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+Route::get('/profile', [ProfileController::class, 'index'])
+    ->middleware('auth')
+    ->name('profile');
 
 // Главная страница
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -33,7 +35,9 @@ Route::get('/calendar', function (Illuminate\Http\Request $request) {
 
 // Регистрация и вход
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:60,1') 
+    ->name('login.process');
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -61,14 +65,12 @@ Route::get('/game/{id}', function ($id) {
 });
 
 // Избранное (добавить / убрать)
-Route::post('/favorite/{id}', [ProfileController::class, 'toggleFavorite'])->name('favorite.toggle');
+Route::post('/favorite/{id}', [ProfileController::class, 'toggleFavorite'])
+    ->middleware('auth')
+    ->name('favorite.toggle');
 
 // Комментарии к игре (сохранение)
 Route::post('/game/{id}/review', function (Illuminate\Http\Request $request, $id) {
-    if (!Auth::check()) {
-        return redirect()->route('login');
-    }
-
     $request->validate([
         'comment_text' => 'required|string|max:1000',
         'rating' => 'nullable|integer|min:1|max:5',
@@ -82,7 +84,7 @@ Route::post('/game/{id}/review', function (Illuminate\Http\Request $request, $id
     ]);
 
     return back();
-})->name('review.store');
+})->middleware('auth')->name('review.store');
 
 // Помощь / Обратная связь
 Route::get('/support', function () {
@@ -103,9 +105,13 @@ Route::get('/search-live', function (Illuminate\Http\Request $request) {
     return response()->json($games);
 });
 
-// Админка
-Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
-Route::get('/admin/create', [AdminController::class, 'create'])->name('admin.create');
-Route::post('/admin/store', [AdminController::class, 'store'])->name('admin.store');
-Route::get('/admin/feedback', [AdminController::class, 'feedback'])->name('admin.feedback');
-Route::delete('/admin/games/{id}', [AdminController::class, 'destroy'])->name('admin.destroy');
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('index');
+        Route::get('/create', [AdminController::class, 'create'])->name('create');
+        Route::post('/store', [AdminController::class, 'store'])->name('store');
+        Route::get('/feedback', [AdminController::class, 'feedback'])->name('feedback');
+        Route::delete('/games/{id}', [AdminController::class, 'destroy'])->name('destroy');
+    });

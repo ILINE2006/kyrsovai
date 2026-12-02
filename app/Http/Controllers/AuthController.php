@@ -30,7 +30,6 @@ class AuthController extends Controller
             'email.unique' => 'Пользователь с таким Email уже существует.',
             'password.required' => 'Поле "Пароль" обязательно.',
             'password.min' => 'Пароль должен быть не менее 6 символов.',
-            'password.confirmed' => 'Пароли не совпадают.',
         ]);
 
         // 2. Создание пользователя в БД

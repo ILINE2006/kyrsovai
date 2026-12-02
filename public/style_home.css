@@ -16,14 +16,12 @@
     } 
     .website-container { 
     width: 100%; 
-    max-width: 1440px; 
     min-height: 100vh; 
     margin: 0 auto; 
     background: linear-gradient(to bottom, #4a6fa5, #1a2b3c); 
     padding: 0; 
     } 
     .header { 
-    max-width: 1440px; 
     width: 100%; 
     margin: 0 auto; 
     height: 94px; 
@@ -444,8 +442,8 @@
         margin-top: 50px;
         margin-bottom: 31px;
         
-        margin-right: 5%;
-        max-width: calc(100% - 14.86%);
+        margin-left: 10%;
+
     } 
     .ghost-card > a {
         display: flex;
