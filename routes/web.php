@@ -74,6 +74,9 @@ Route::post('/game/{id}/review', function (Illuminate\Http\Request $request, $id
     $request->validate([
         'comment_text' => 'required|string|max:1000',
         'rating' => 'nullable|integer|min:1|max:5',
+    ], [
+        'comment_text.required' => 'Ошибка: напишите текст комментария!',
+        'comment_text.max' => 'Ошибка: вы ввели больше 1000 символов! Сократите комментарий до 1000 символов.',
     ]);
 
     Review::create([

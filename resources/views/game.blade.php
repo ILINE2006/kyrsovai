@@ -88,15 +88,18 @@
             </div>
         </div>
 
+        
         <form action="{{ route('review.store', $game->UniqueID) }}" method="POST" class="review-form">
             @csrf
             <input type="hidden" name="rating" id="review-rating-value" value="5">
-
+           
             <input type="text"
                    class="review-input name-input"
                    placeholder="Имя"
                    value="{{ Auth::check() ? Auth::user()->name : '' }}"
                    {{ Auth::check() ? 'readonly' : 'required' }}>
+                  
+                   
 
             <textarea name="comment_text"
                       class="review-input comment-input"
@@ -114,6 +117,11 @@
             <button type="submit" class="review-submit">
                 Отправить
             </button>
+            @error('comment_text')
+        <div class="review-error">
+            {!! str_replace('! ', '!<br>', e($message)) !!}
+        </div>
+    @enderror
         </form>
 
         <div class="comments-block">
